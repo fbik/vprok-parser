@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+.DS_Store
+.git
+.gitignore
+.vscode
+README.md
+docker-compose.yml
+# Не игнорируем package-lock.json - он нужен для npm ci
+# package-lock.json

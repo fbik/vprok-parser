@@ -1,0 +1,33 @@
+{
+  "name": "vprok-parser",
+  "version": "1.0.0",
+  "description": "Парсер сайта vprok.ru с использованием Puppeteer и API",
+  "main": "index.js",
+  "scripts": {
+    "start:puppeteer": "node src/puppeteer/index.js",
+    "start:api": "node src/api/index.js",
+    "docker:build": "docker-compose build",
+    "docker:up": "docker-compose up",
+    "docker:down": "docker-compose down",
+    "docker:puppeteer": "docker-compose run --rm puppeteer-parser",
+    "docker:api": "docker-compose run --rm api-parser",
+    "docker:dev": "docker-compose up development",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["parser", "puppeteer", "vprok", "scraping"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "puppeteer": "^22.0.0",
+    "axios": "^1.6.0",
+    "cheerio": "^1.0.0",
+    "commander": "^11.1.0",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

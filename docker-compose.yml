@@ -1,0 +1,35 @@
+services:
+  puppeteer-parser:
+    build: .
+    container_name: vprok-puppeteer-parser
+    volumes:
+      - ./screenshots:/app/screenshots
+      - ./output:/app/output
+    environment:
+      - NODE_ENV=production
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+    command: ["node", "src/puppeteer/index.js", "--help"]
+    
+  api-parser:
+    build: .
+    container_name: vprok-api-parser
+    volumes:
+      - ./output:/app/output
+    environment:
+      - NODE_ENV=production
+    command: ["node", "src/api/index.js", "--help"]
+    
+  development:
+    build: .
+    container_name: vprok-dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ./screenshots:/app/screenshots
+      - ./output:/app/output
+    environment:
+      - NODE_ENV=development
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium-browser
+    ports:
+      - "9229:9229" # Для отладки Chrome DevTools
+    command: ["npm", "run", "start:puppeteer"]
